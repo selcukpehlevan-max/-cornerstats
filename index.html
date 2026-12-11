@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05060f">
+<title>CORNERSTATS · Futbol Korner &amp; Kart Terminali</title>
+<meta name="description" content="Gerçek açık verilerle korner ligi, iç saha/deplasman performansı, potansiyel maçlar, kart ve trend analizi.">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Cpath d='M16 42V22h8v20zm12 0V14h8v28zm12 0V28h8v14z' fill='%23a855f7'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+<div class="orb orb-c" aria-hidden="true"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span>
+    </div>
+    <div class="brand-text">
+      <strong>CORNER<span>STATS</span></strong>
+      <small>PRO FOOTBALL TERMINAL</small>
+    </div>
+    <button class="icon-btn sidebar-collapse" id="collapseBtn" aria-label="Menüyü daralt">
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Ana menü">
+    <a href="#/overview" data-page="overview" class="nav-item active"><span class="ico" data-icon="grid"></span><span class="lbl">Genel Bakış</span></a>
+    <a href="#/daily" data-page="daily" class="nav-item"><span class="ico" data-icon="calendar"></span><span class="lbl">Günlük Bülten</span></a>
+    <div class="nav-sep"><span>Korner</span></div>
+    <a href="#/league" data-page="league" class="nav-item"><span class="ico" data-icon="trophy"></span><span class="lbl">Korner Ligi</span></a>
+    <a href="#/home" data-page="home" class="nav-item"><span class="ico" data-icon="home"></span><span class="lbl">İç Saha Top List</span></a>
+    <a href="#/away" data-page="away" class="nav-item"><span class="ico" data-icon="plane"></span><span class="lbl">Deplasman Top List</span></a>
+    <a href="#/potential" data-page="potential" class="nav-item"><span class="ico" data-icon="bolt"></span><span class="lbl">Potansiyel Maçlar</span></a>
+    <a href="#/over85" data-page="over85" class="nav-item"><span class="ico" data-icon="up"></span><span class="lbl">8.5 Üst</span></a>
+    <a href="#/over75" data-page="over75" class="nav-item"><span class="ico" data-icon="up"></span><span class="lbl">7.5 Üst</span></a>
+    <a href="#/firsthalf" data-page="firsthalf" class="nav-item"><span class="ico" data-icon="half"></span><span class="lbl">İlk Yarı Korner</span></a>
+    <div class="nav-sep"><span>Disiplin &amp; Trend</span></div>
+    <a href="#/cards" data-page="cards" class="nav-item"><span class="ico" data-icon="card"></span><span class="lbl">Kart Analizi</span></a>
+    <a href="#/combos" data-page="combos" class="nav-item"><span class="ico" data-icon="combo"></span><span class="lbl">Gol + Korner + Kart</span></a>
+    <a href="#/trends" data-page="trends" class="nav-item"><span class="ico" data-icon="pulse"></span><span class="lbl">Tekrar Eden Trendler</span></a>
+    <div class="nav-sep"><span>Sistem</span></div>
+    <a href="#/performance" data-page="performance" class="nav-item"><span class="ico" data-icon="target"></span><span class="lbl">Başarı Performansı</span></a>
+    <a href="#/sources" data-page="sources" class="nav-item"><span class="ico" data-icon="db"></span><span class="lbl">Veri Kaynakları</span></a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="source-pill">
+      <span class="dot"></span>
+      <div><strong>open-matchday</strong><small>Ücretsiz açık CSV · API key yok</small></div>
+    </div>
+    <div class="side-meta" id="sideMeta">veri yükleniyor…</div>
+  </div>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menüyü aç">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <div class="page-ident">
+      <span class="eyebrow" id="pageEyebrow">Kontrol Merkezi</span>
+      <h1 id="pageTitle">Genel Bakış</h1>
+    </div>
+
+    <div class="top-filters">
+      <label class="field compact">
+        <span>Lig</span>
+        <select id="leagueSelect" aria-label="Lig filtresi"><option value="all">Tüm Ligler</option></select>
+      </label>
+      <label class="field compact">
+        <span>Korner eşiği</span>
+        <select id="thresholdSelect" aria-label="Korner eşiği">
+          <option value="3">3+</option><option value="4" selected>4+</option>
+          <option value="5">5+</option><option value="6">6+</option>
+          <option value="7">7+</option><option value="8">8+</option>
+        </select>
+      </label>
+      <label class="field compact date-field">
+        <span>Tarih</span>
+        <input type="date" id="dateInput" aria-label="Tarih">
+      </label>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </span>
+        <input id="globalSearch" type="search" placeholder="Takım ara…" autocomplete="off" aria-label="Takım ara">
+        <div class="search-drop" id="searchDrop" hidden></div>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="freshness" id="freshness" title="Verinin son güncellenme zamanı">
+        <span class="pulse-dot"></span><span id="freshText">veri kontrol ediliyor</span>
+      </div>
+      
+      <!-- Otomatik Yenileme Ayarları -->
+      <label class="auto-refresh-toggle" title="Otomatik veri yenileme">
+        <input type="checkbox" id="autoRefreshToggle">
+        <span class="toggle-slider"></span>
+        <small>Otomatik güncelleme</small>
+      </label>
+      
+      <!-- Arka Plan Kontrol Durumu -->
+      <div class="bg-status" id="bgStatus" title="Arka plan veri kontrolü">
+        <svg viewBox="0 0 24 24" class="status-icon idle"><circle cx="12" cy="12" r="10" stroke="#666" stroke-width="2" fill="none"/><path d="M2 12h20" stroke="#666" stroke-width="2"/></svg>
+        <span class="status-text idle">beşte</span>
+      </div>
+      
+      <button class="icon-btn" id="notifBtn" aria-label="Veri bildirimleri" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <span class="notif-badge" id="notifBadge" hidden></span>
+      </button>
+      <button class="icon-btn" id="refreshBtn" aria-label="Verileri yenile" title="Sunucu verisini yenile">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+    </div>
+    <div class="notif-panel" id="notifPanel" hidden></div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1">
+    <div class="boot-screen">
+      <div class="boot-mark"><span></span><span></span><span></span></div>
+      <p>Gerçek maç verileri yükleniyor…</p>
+    </div>
+  </main>
+
+  <footer class="app-foot">
+    <span>CORNERSTATS · <span id="footSeason">2026/27</span></span>
+    <span>Veri: <a href="https://github.com/oladeeayo/open-matchday" target="_blank" rel="noopener">open-matchday</a> · ticari olmayan kullanım · kaynakta olmayan veri gösterilmez</span>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head">
+      <div>
+        <span class="eyebrow" id="modalEyebrow">Detay</span>
+        <h2 id="modalTitle">Yükleniyor…</h2>
+      </div>
+      <button class="icon-btn" id="modalClose" aria-label="Kapat">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <div class="noscript">Bu arayüz için JavaScript gerekir. Sunucu tarafı verileri için /api/bootstrap adresini kullanın.</div>
+</noscript>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

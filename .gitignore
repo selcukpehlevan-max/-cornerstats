@@ -1,0 +1,6 @@
+cache/
+logs/
+workers-deploy/node_modules/
+workers-deploy/.wrangler/
+*.bak
+__pycache__/

@@ -1,0 +1,251 @@
+{
+  "app": "Cornerstats",
+  "generated_at": "2026-12-11T09:33:31Z",
+  "started_at": "2026-12-11T09:33:20Z",
+  "duration_sec": 10.58,
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "command": "python test_cornerstats.py",
+  "total": 37,
+  "passed": 37,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "success_rate": 100.0,
+  "real_data": {
+    "leagues": 101,
+    "teams": 2803,
+    "finished": 14144,
+    "fixtures": 8827,
+    "with_corners": 2623,
+    "with_cards": 2623,
+    "with_1h": 0,
+    "with_goals": 14144,
+    "missing_corners": 11521,
+    "missing_cards": 11521
+  },
+  "tests": [
+    {
+      "id": "__main__.TestAnalytics.test_01_table_math_and_samples",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_02_toplist_scope_and_sorting",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_03_over_models_are_fixture_only",
+      "status": "passed",
+      "duration_sec": 1.179,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_04_potential_rows_are_bounded",
+      "status": "passed",
+      "duration_sec": 0.862,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_05_first_half_is_honestly_empty",
+      "status": "passed",
+      "duration_sec": 0.016,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_06_performance_and_windows",
+      "status": "passed",
+      "duration_sec": 0.052,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_07_backtest_has_no_lookahead_leakage",
+      "status": "passed",
+      "duration_sec": 0.005,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_08_match_and_team_detail",
+      "status": "passed",
+      "duration_sec": 0.983,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_09_daily_and_bootstrap",
+      "status": "passed",
+      "duration_sec": 0.121,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestAnalytics.test_10_sources_are_open_and_keyless",
+      "status": "passed",
+      "duration_sec": 0.059,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestHttpServer.test_01_static_files",
+      "status": "passed",
+      "duration_sec": 0.058,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestHttpServer.test_02_health",
+      "status": "passed",
+      "duration_sec": 0.001,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestHttpServer.test_03_api_endpoints",
+      "status": "passed",
+      "duration_sec": 3.781,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestHttpServer.test_04_error_handling",
+      "status": "passed",
+      "duration_sec": 0.007,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestHttpServer.test_05_search_and_team_detail",
+      "status": "passed",
+      "duration_sec": 0.016,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestHttpServer.test_06_security_headers",
+      "status": "passed",
+      "duration_sec": 0.002,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestParsingAndHelpers.test_clean_text_and_league_country",
+      "status": "passed",
+      "duration_sec": 0.0,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestParsingAndHelpers.test_corner_helpers_do_not_invent_data",
+      "status": "passed",
+      "duration_sec": 0.0,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestParsingAndHelpers.test_match_id_is_stable_and_case_folded",
+      "status": "passed",
+      "duration_sec": 0.0,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestParsingAndHelpers.test_parse_date_strict",
+      "status": "passed",
+      "duration_sec": 0.004,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestParsingAndHelpers.test_parse_int_keeps_null_and_zero_apart",
+      "status": "passed",
+      "duration_sec": 0.0,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestParsingAndHelpers.test_read_csv_handles_utf8_bom",
+      "status": "passed",
+      "duration_sec": 0.002,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestParsingAndHelpers.test_safe_math_helpers_keep_null",
+      "status": "passed",
+      "duration_sec": 0.0,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_01_db_schema_and_meta",
+      "status": "passed",
+      "duration_sec": 0.002,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_02_counts_match_quality_report",
+      "status": "passed",
+      "duration_sec": 0.0,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_03_unique_ids_and_deterministic_hashing",
+      "status": "passed",
+      "duration_sec": 0.004,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_04_null_vs_zero_and_no_fake_results",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_05_goal_and_corner_invariants",
+      "status": "passed",
+      "duration_sec": 0.026,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_06_json_exports_match_database",
+      "status": "passed",
+      "duration_sec": 0.023,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_07_quality_report_consistency",
+      "status": "passed",
+      "duration_sec": 0.013,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_08_source_log_policy_and_consistency",
+      "status": "passed",
+      "duration_sec": 0.003,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestRealData.test_09_raw_csv_cache_complete",
+      "status": "passed",
+      "duration_sec": 0.051,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestScraperPolicy.test_01_conditional_request_returns_304",
+      "status": "passed",
+      "duration_sec": 0.001,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestScraperPolicy.test_02_request_headers_have_no_credentials",
+      "status": "passed",
+      "duration_sec": 0.001,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestScraperPolicy.test_03_403_blocks_source_permanently",
+      "status": "passed",
+      "duration_sec": 0.001,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestScraperPolicy.test_04_429_waits_for_retry_after",
+      "status": "passed",
+      "duration_sec": 1.003,
+      "message": ""
+    },
+    {
+      "id": "__main__.TestScraperPolicy.test_05_csv_validation_rejects_html_and_accepts_real_header",
+      "status": "passed",
+      "duration_sec": 0.0,
+      "message": ""
+    }
+  ]
+}
